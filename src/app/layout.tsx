@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Suspense } from "react";
+import ScrollMotion from "@/components/ScrollMotion";
 
 import {
   Cormorant_Garamond,
@@ -52,6 +54,9 @@ export default function RootLayout({
         className={`${manrope.variable} ${cormorant.variable}`}
       >
         {children}
+        <Suspense fallback={null}>
+          <ScrollMotion />
+        </Suspense>
       </body>
     </html>
   );

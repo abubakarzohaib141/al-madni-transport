@@ -1,4 +1,6 @@
+
 export const imageSources = {
+  stariaFleet: "/fleet/hyundai-staria-edited.png",
   madinah:
     "https://images.pexels.com/photos/20277839/pexels-photo-20277839.jpeg",
 
@@ -27,39 +29,40 @@ export const fleet = [
     detail: "A practical option for family transfers.",
     category: "Family vehicle",
     seats: "11",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbdXEYUPSzJBnJUnH1VM5JJ1Ei1dlRyTG1q9jc1GC_ow&s=10",
+    image: "/fleet/hyundai-starex.png",
+    imagePosition: "center",
   },
   {
     name: "Hyundai Staria",
     detail: "A contemporary option for private journeys.",
     category: "Premium van",
     seats: "7",
-    image: imageSources.hyundai,
+    image: imageSources.stariaFleet,
+    imagePosition: "center",
   },
   {
     name: "Toyota Hiace",
     detail: "Flexible seating for families and groups.",
     category: "Group vehicle",
     seats: "11",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/2/2a/Hiace1456%28front%29.jpg",
+    image: "/fleet/toyota-hiace-edited.png",
+    imagePosition: "center",
   },
   {
     name: "Toyota Coaster",
     detail: "For larger groups travelling together.",
     category: "Mini coach",
     seats: "26",
-    image:
-      "https://cdn.rotorint.com/Coaster/2022_01_Jan/e/hero/png/lo/907x510/SPN_COA_010058EC109D5558000_compcrop_001.png",
+    image: "/fleet/toyota-coaster.png",
+    imagePosition: "center",
   },
   {
     name: "Toyota Camry",
     detail: "A sedan option for smaller parties.",
     category: "Private sedan",
     seats: "4",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLpV9qT6GKh3S1gWeN5H3suDI-m7OuoJbZ62kbGw9Dvw&s=10",
+    image: "/fleet/toyota-camry.png",
+    imagePosition: "center",
   },
 ];
 
@@ -70,7 +73,7 @@ export const navItems = [
   },
   {
     label: "Services",
-    href: "/#services",
+    href: "/#transportation",
   },
   {
     label: "Ziyarat",
@@ -79,6 +82,10 @@ export const navItems = [
   {
     label: "Our Fleet",
     href: "/#fleet",
+  },
+  {
+    label: "About Us",
+    href: "/about",
   },
   {
     label: "Contact",

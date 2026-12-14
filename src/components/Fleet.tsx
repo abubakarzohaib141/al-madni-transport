@@ -53,14 +53,14 @@ export default function Fleet() {
 
               {/* VEHICLE IMAGE */}
 
-              <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#EAE3D9] p-5">
+              <div className={`relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#EAE3D9] ${vehicle.imagePosition ? "" : "p-5"}`}>
 
                 <img
                   src={vehicle.image}
                   alt={`${vehicle.name} transportation vehicle`}
-                  loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-105"
+                  className={`h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 ${vehicle.imagePosition ? "object-cover" : "object-contain"}`}
+                  style={{ objectPosition: vehicle.imagePosition }}
                 />
 
                 <span className="absolute left-4 top-4 rounded-sm border border-[#704A38]/10 bg-[#FFFEFA]/90 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[0.13em] text-[#704A38]">

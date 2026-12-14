@@ -84,16 +84,16 @@ export default function BookingWidget() {
   const [reviewMode, setReviewMode] = useState(false);
   const [copyStatus, setCopyStatus] = useState("");
 
-  // Calculate the minimum date after the component mounts.
-  // This avoids calling new Date() during prerendering.
   useEffect(() => {
-    const now = new Date();
-
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
-
-    setMinimumDate(`${year}-${month}-${day}`);
+    const updateMinimumDate = () => {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      setMinimumDate(`${year}-${month}-${day}`);
+    };
+    const timer = window.setTimeout(updateMinimumDate, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const updateField = (
@@ -176,8 +176,7 @@ export default function BookingWidget() {
     setCopyStatus("");
 
     window.scrollTo({
-      top:
-        document.getElementById("booking")?.offsetTop ?? 0,
+      top: (document.getElementById("booking")?.getBoundingClientRect().top ?? 0) + window.scrollY - 92,
       behavior: "smooth",
     });
   };
@@ -199,11 +198,7 @@ export default function BookingWidget() {
       requestText
     )}`;
 
-    window.open(
-      whatsappUrl,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    window.location.assign(whatsappUrl);
   };
 
   return (
@@ -225,7 +220,7 @@ export default function BookingWidget() {
           </div>
 
           <h2 className="mt-6 font-[var(--font-cormorant)] text-5xl font-medium leading-[0.98] tracking-tight text-[#4C3025] sm:text-6xl">
-            Let's plan
+            Let&apos;s plan
             <br />
             your{" "}
             <span className="italic text-[#B8955C]">
@@ -330,7 +325,7 @@ export default function BookingWidget() {
           {reviewMode ? (
             /* REVIEW STEP */
 
-            <div className="p-6 sm:p-9">
+            <div className="booking-step-enter p-6 sm:p-9">
               <div className="flex items-center gap-3">
                 <div className="flex size-10 items-center justify-center rounded-full bg-[#704A38] text-white">
                   <Check size={19} />
@@ -574,7 +569,7 @@ export default function BookingWidget() {
 
             <form
               onSubmit={handleSubmit}
-              className="space-y-8 p-6 sm:p-9"
+              className="booking-step-enter space-y-8 p-6 sm:p-9"
             >
               {/* SERVICE */}
 

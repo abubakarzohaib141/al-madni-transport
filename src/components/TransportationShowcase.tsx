@@ -3,7 +3,7 @@ import { imageSources } from "@/lib/data";
 
 export default function TransportationShowcase() {
   return (
-    <section className="bg-[#F7F5EF] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
+    <section id="transportation" className="bg-[#F7F5EF] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
       <div className="mx-auto max-w-[1320px]">
 
         {/* SECTION HEADING */}
@@ -30,10 +30,9 @@ export default function TransportationShowcase() {
         {/* VEHICLE IMAGE */}
         <div className="group relative overflow-hidden rounded-sm bg-[#E8E1D5]">
           <img
-            src={imageSources.hyundai}
+            src={imageSources.stariaFleet}
             alt="Hyundai Staria passenger transportation"
-            className="h-[280px] w-full object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-[1.035] sm:h-[420px] lg:h-[540px]"
-            loading="lazy"
+            className="aspect-[16/10] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.035]"
           />
 
           {/* SUBTLE OVERLAY */}

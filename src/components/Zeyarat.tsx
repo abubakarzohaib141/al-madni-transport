@@ -484,7 +484,7 @@ export default function ZiyaratPage() {
               aria-label="Private transportation in Saudi Arabia"
               className="aspect-[5/4] w-full bg-cover bg-center"
               style={{
-                backgroundImage: `url("${imageSources.staria}")`,
+                backgroundImage: `url("${imageSources.stariaFleet}")`,
               }}
             />
 

@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -66,6 +67,118 @@ button {
 .site-shell {
   overflow: hidden;
 }
+
+.hero-section {
+  isolation: isolate;
+}
+
+.hero-section > video {
+  z-index: -1;
+}
+
+.hero-section > div[role="presentation"] {
+  z-index: -2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .hero-copy > *, .hero-section > video, .hero-index { animation: none !important; }
+}
+
+.hero-section video {
+  transition: opacity 500ms ease;
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes imageDrift {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+.hero-copy > * {
+  animation: riseIn 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-copy > :nth-child(1) { animation-delay: 100ms; }
+.hero-copy > :nth-child(2) { animation-delay: 220ms; }
+.hero-copy > :nth-child(3) { animation-delay: 340ms; }
+.hero-copy > :nth-child(4) { animation-delay: 460ms; }
+.hero-copy > :nth-child(5) { animation-delay: 580ms; }
+
+.hero-section > video { animation: imageDrift 1.8s ease-out both; }
+.hero-index { animation: riseIn 900ms 350ms both; }
+
+.service-card,
+.fleet-card,
+.promise-step,
+.contact-panel {
+  transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 350ms ease, border-color 250ms ease;
+}
+
+.service-card:hover,
+.fleet-card:hover,
+.promise-step:hover { transform: translateY(-5px); }
+
+.service-card:focus-visible,
+.fleet-card:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.main-navbar { animation: riseIn 600ms ease-out both; }
+
+.main-navbar .navbar-desktop-link { color: var(--walnut-deep); }
+.main-navbar .navbar-desktop-link:hover { color: var(--walnut-soft); }
+.main-navbar[data-transparent="true"] .navbar-desktop-link { color: #fff; }
+.main-navbar[data-transparent="true"] .navbar-desktop-link:hover { color: #e3c792; }
+
+a.booking-cta {
+  background-color: var(--walnut);
+  color: #fff;
+}
+
+a.booking-cta:hover,
+a.booking-cta:focus-visible {
+  background-color: var(--walnut-deep);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sectionReveal {
+    from { opacity: 0.45; translate: 0 24px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  :is(main, footer) .scroll-reveal-visible {
+    animation: sectionReveal 1100ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  :is(main, footer) .scroll-reveal-visible:focus-within { animation: none; }
+
+  #home [role="img"][aria-hidden="false"] {
+    animation: imageDrift 7s ease-out both;
+  }
+
+  .booking-step-enter {
+    animation: riseIn 380ms ease-out both;
+  }
+
+  :is(main, footer) :is(a, button) > svg {
+    transition: translate 220ms ease;
+  }
+
+  :is(main, footer) :is(a, button):is(:hover, :focus-visible) > svg {
+    translate: 2px 0;
+  }
+}
+
 
 /* ANNOUNCEMENT */
 
@@ -221,6 +334,7 @@ button {
   line-height: 1;
   letter-spacing: 0.015em;
   font-weight: 700;
+  color: #ffffff;
   transition:
     transform 0.2s ease,
     background 0.2s ease,
@@ -233,7 +347,7 @@ button {
 
 .button-primary {
   background: var(--walnut);
-  color: #fffaf4;
+  color: #ffffff;
 }
 
 .button-primary:hover {
@@ -241,19 +355,37 @@ button {
 }
 
 .button-outline {
-  border-color: rgba(112, 74, 56, 0.33);
-  color: var(--walnut);
-  background: transparent;
+  border-color: var(--walnut);
+  color: #ffffff;
+  background: var(--walnut);
 }
 
 .button-outline:hover {
-  border-color: var(--walnut);
-  background: rgba(112, 74, 56, 0.05);
+  border-color: var(--walnut-deep);
+  background: var(--walnut-deep);
 }
 
 .button-light {
-  background: var(--paper);
-  color: var(--walnut);
+  background: var(--walnut);
+  color: #ffffff;
+}
+
+.button-light:hover {
+  background: var(--walnut-deep);
+}
+
+/* ABOUT PAGE WHATSAPP BUTTON */
+
+main a[href^="https://wa.me/"] {
+  color: #ffffff !important;
+  background: var(--walnut);
+  border-color: var(--walnut);
+}
+
+main a[href^="https://wa.me/"]:hover {
+  color: #ffffff !important;
+  background: var(--walnut-deep);
+  border-color: var(--walnut-deep);
 }
 
 .mobile-menu-button {
@@ -540,7 +672,7 @@ button {
 }
 
 .booking-tab.active {
-  color: #fffaf4;
+  color: #ffffff;
   background: var(--walnut);
 }
 
@@ -589,6 +721,7 @@ button {
   min-height: 45px;
   white-space: nowrap;
   padding-inline: 17px;
+  color: #ffffff;
 }
 
 .booking-result {
@@ -1049,6 +1182,54 @@ button {
 .footer-bottom a {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* ABOUT PAGE ANIMATIONS */
+
+@keyframes aboutFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aboutHeroZoom {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.about-reveal {
+  animation: aboutFadeUp 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.about-delay-2 {
+  animation-delay: 180ms;
+}
+
+.about-hero-image {
+  animation: aboutHeroZoom 1600ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-reveal,
+  .about-hero-image {
+    animation: none !important;
+  }
+
+  .about-reveal *,
+  .about-hero-image {
+    transition: none !important;
+  }
 }
 
 /* TABLET */

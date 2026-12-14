@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import JourneySteps from "@/components/Promise";
 import Services from "@/components/Services";
 import TransportationShowcase from "@/components/TransportationShowcase";
+import TravelOffers from "@/components/TravelOffers";
 
 export default function HomePage() {
   return (
@@ -24,6 +25,8 @@ export default function HomePage() {
       <Fleet />
 
       <FutureServices />
+
+      <TravelOffers />
 
       {/* FINAL BOOKING SECTION */}
       <BookingWidget />

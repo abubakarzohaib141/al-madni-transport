@@ -32,8 +32,8 @@ export default function Services() {
           </div>
 
           <p>
-            Explore our transportation and Ziyarat
-            experiences across Makkah and Madinah.
+            Explore private transfers and guided Ziyarat in Makkah and Madinah.
+            Male and female guides are available.
           </p>
         </div>
 
@@ -115,7 +115,7 @@ export default function Services() {
               role="img"
               aria-label="Hyundai Staria private transportation"
               style={{
-                backgroundImage: `url("${imageSources.staria}")`,
+                backgroundImage: `url("${imageSources.stariaFleet}")`,
                 backgroundPosition: "center",
               }}
             />
