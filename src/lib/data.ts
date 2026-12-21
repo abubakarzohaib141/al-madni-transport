@@ -1,6 +1,6 @@
 
 export const imageSources = {
-  stariaFleet: "/fleet/hyundai-staria-edited.png",
+  stariaFleet: "/fleet/hyundai-staria-edited.webp",
   madinah:
     "https://images.pexels.com/photos/20277839/pexels-photo-20277839.jpeg",
 
@@ -29,7 +29,7 @@ export const fleet = [
     detail: "A practical option for family transfers.",
     category: "Family vehicle",
     seats: "11",
-    image: "/fleet/hyundai-starex.png",
+    image: "/fleet/hyundai-starex.webp",
     imagePosition: "center",
   },
   {
@@ -45,7 +45,7 @@ export const fleet = [
     detail: "Flexible seating for families and groups.",
     category: "Group vehicle",
     seats: "11",
-    image: "/fleet/toyota-hiace-edited.png",
+    image: "/fleet/toyota-hiace-edited.webp",
     imagePosition: "center",
   },
   {
@@ -53,7 +53,7 @@ export const fleet = [
     detail: "For larger groups travelling together.",
     category: "Mini coach",
     seats: "26",
-    image: "/fleet/toyota-coaster.png",
+    image: "/fleet/toyota-coaster.webp",
     imagePosition: "center",
   },
   {
@@ -61,7 +61,7 @@ export const fleet = [
     detail: "A sedan option for smaller parties.",
     category: "Private sedan",
     seats: "4",
-    image: "/fleet/toyota-camry.png",
+    image: "/fleet/toyota-camry.webp",
     imagePosition: "center",
   },
 ];

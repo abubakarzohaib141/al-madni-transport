@@ -59,6 +59,7 @@ export default function Fleet() {
                   src={vehicle.image}
                   alt={`${vehicle.name} transportation vehicle`}
                   decoding="async"
+                  fetchPriority="low"
                   className={`h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 ${vehicle.imagePosition ? "object-cover" : "object-contain"}`}
                   style={{ objectPosition: vehicle.imagePosition }}
                 />

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { imageSources } from "@/lib/data";
 
 const slides = [
@@ -48,8 +49,29 @@ export default function Hero() {
           aria-label={slide.alt}
           aria-hidden={index !== active}
           className={`absolute inset-0 bg-cover bg-center transition-opacity duration-700 motion-reduce:transition-none ${index === active ? "opacity-100" : "opacity-0"}`}
-          style={{ backgroundImage: `url("${slide.src}")` }}
-        />
+        >
+          {index === 0 ? (
+            <Image
+              src={slide.src}
+              alt=""
+              fill
+              sizes="100vw"
+              fetchPriority="high"
+              loading="eager"
+              className="object-cover"
+            />
+          ) : (
+            <Image
+              src={slide.src}
+              alt=""
+              fill
+              unoptimized
+              fetchPriority="low"
+              loading="eager"
+              className="object-cover"
+            />
+          )}
+        </div>
       ))}
 
       <div className="absolute inset-x-5 bottom-6 flex items-center justify-between sm:inset-x-10 sm:bottom-8">
