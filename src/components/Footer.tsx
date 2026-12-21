@@ -94,6 +94,13 @@ export default function Footer() {
             <span>
               Makkah & Madinah, Saudi Arabia
             </span>
+
+            <a
+              href="https://aicoders.dev/"
+              className="w-fit font-semibold text-[#704A38] underline decoration-[#B8955C] underline-offset-4 transition-colors hover:text-[#4C3025]"
+            >
+              Powered by AI CODERS
+            </a>
           </div>
 
         </div>
