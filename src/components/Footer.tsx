@@ -97,7 +97,7 @@ export default function Footer() {
 
             <a
               href="https://aicoders.dev/"
-              className="w-fit font-semibold text-[#704A38] underline decoration-[#B8955C] underline-offset-4 transition-colors hover:text-[#4C3025]"
+              className="w-fit text-base font-bold text-[#704A38] underline decoration-[#B8955C] underline-offset-4 transition-colors hover:text-[#4C3025] sm:text-lg"
             >
               Powered by AI CODERS
             </a>
